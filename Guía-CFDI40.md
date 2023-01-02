@@ -84,6 +84,21 @@ Atributo requerido con valor prefijado a 4.0 que indica la versión del estánda
 ,[version]    NCHAR(3)    NOT NULL  DEFAULT '4.0'
 ```
 
+###### Código C# 
+```CSharp
+[XmlAttribute("Version")]
+public string Version {
+    get { return this.version; }
+    set {
+        if (value != "4.0" { // Atributo requerido con valor prefijado a 4.0 
+            throw new ArgumentException("Atributo requerido con valor prefijado a 4.0");
+        }
+        this.version = value;
+    }
+}
+```
+
+
 ###### Guía de Llenado
 
 Debe tener el valor “4.0”.
@@ -116,6 +131,21 @@ Atributo opcional para precisar la serie para control interno del contribuyente.
 		</xs:restriction>
 	</xs:simpleType>
 </xs:attribute>
+```
+
+###### Código C# 
+```CSharp
+[XmlAttribute("Serie")]
+public string Serie {
+    get { return this.serie; }
+    set {
+        if (!string.IsNullOrEmpty(value) && value.Length > 25) { 
+            throw new ArgumentException("El largo del atributo Serie debe "
+                + "estar entre 1 y 25 caracteres");
+        }
+        this.serie = value.Trim();
+    }
+}
 ```
 
 ###### Guía de Llenado
